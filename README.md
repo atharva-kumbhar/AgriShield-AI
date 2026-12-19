@@ -19,3 +19,7 @@ No package authenticity, registration, treatment or diagnostic claims are made. 
 The API now performs real Tesseract OCR and exposes three manufacturer-documented identity references with citations. Run `python -m app.services.catalogue --seed` from backend to import the local reference data explicitly. No model or cloud API key is required. The mobile OCR/source/comparison journey follows in the next commit.
 
 See [backend API](docs/backend.md) for behavior and limits.
+
+## Application milestone
+
+The Field Desk app now connects photo capture to real OCR, editable recognized fields, catalogue matching, field-level source details and two-reference comparison. The starter catalogue has three identities; it does not establish registration, package authenticity or crop suitability. Scan images are processed transiently and comparison selections last for this session.
