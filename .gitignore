@@ -1,0 +1,44 @@
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+**/serviceAccount*.json
+**/*firebase-adminsdk*.json
+logs/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# Generated mobile output
+**/.dart_tool/
+**/build/
+**/.gradle/
+**/.flutter-plugins*
+**/.packages
+**/coverage/
+**/local.properties
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+**/ephemeral/
+**/GeneratedPluginRegistrant.*
+.idea/
+.vscode/
+*.iml
+# Local reports and generated OCR evidence
+original-source-hashes.json
+delivery-report.json
+artifacts/*
+!artifacts/ocr-synthetic-label.png
+!artifacts/screenshots/
+!artifacts/screenshots/*.png
+
+*.log
