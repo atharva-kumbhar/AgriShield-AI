@@ -1,5 +1,5 @@
 import os
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, Query
 from sqlalchemy.orm import Session
 from ..models.database import SessionLocal
 from ..models.entities import Product, ProductAlias
@@ -18,14 +18,15 @@ def get_db():
 def serialize(p: Product, query: dict) -> dict:
     values = {"brand": p.brand_name, "ingredient": p.ingredient_text, "concentration": p.concentration,
               "formulation": p.formulation, "manufacturer": p.manufacturer, "registration_id": p.registration_id}
-    return {"product_id": p.id, "brand": p.brand_name, "status": p.status, **score_product(query, values)}
+    return {"product_id": p.id, "brand": p.brand_name, "status": p.status, "record_fields": values,
+            **score_product(query, values), "human_confirmation_required": True}
 
 @router.get("/health")
-def health():
-    return {"status": "ok", "service": "agrishield-api", "catalogue": "database-backed; no reviewed seed records yet"}
+def health(db: Session = Depends(get_db)):
+    return {"status": "ok", "service": "agrishield-api", "catalogue_records": db.query(Product).count(), "catalogue": "source-documented identity references; registration not reviewed"}
 
 @router.get("/products/search", response_model=SearchResponse)
-def search_products(q: str, db: Session = Depends(get_db)):
+def search_products(q: str = Query(min_length=1, max_length=240), db: Session = Depends(get_db)):
     term = normalize(q)
     if not term:
         raise HTTPException(422, "Search query cannot be empty")
@@ -54,18 +55,13 @@ def match_product(body: MatchRequest, db: Session = Depends(get_db)):
     query = body.model_dump()
     products = db.query(Product).all()
     results = [serialize(p, query) for p in products]
+    # A concentration/formulation alone is not product identity. Require a strong
+    # identifying-field resemblance; preserve conflicts for human review.
+    identity_fields = {"brand", "ingredient", "manufacturer", "registration_id"}
+    results = [item for item in results if any(
+        item["fields"].get(field, 0) >= .75 for field in identity_fields
+    )]
     results.sort(key=lambda item: item["score"], reverse=True)
     if not results:
-        return {"status": "not_found", "candidates": [], "message": "No reviewed products are available in the catalogue."}
+        return {"status": "not_found", "candidates": [], "message": "No reviewed products are available in the catalogue." if not products else "No sufficiently related catalogue records were found. Review the label fields."}
     return {"status": "multiple_possible_matches" if len(results) > 1 else "insufficient_evidence", "candidates": results[:5]}
-
-@router.post("/scans/ocr", response_model=ScanResponse)
-async def ocr_scan(file: UploadFile = File(...)):
-    if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
-        raise HTTPException(415, "Upload a JPEG, PNG or WebP image")
-    max_bytes = max(1, int(os.getenv("MAX_UPLOAD_MB", "8"))) * 1024 * 1024
-    raw = await file.read(max_bytes + 1)
-    if len(raw) > max_bytes:
-        raise HTTPException(413, f"Image must be {max_bytes // (1024 * 1024)} MB or smaller")
-    # OCR dependency intentionally optional: no text is invented when no engine is installed/configured.
-    return {"extracted_text": "", "engine": "unconfigured", "status": "unavailable", "message": "OCR is not configured on this server. No label text was inferred."}

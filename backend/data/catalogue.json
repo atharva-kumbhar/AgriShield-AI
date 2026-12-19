@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "scope": "Manufacturer-published product identity reference; not registration review or package authentication.",
+  "retrieved_at": "2026-12-17",
+  "products": [
+    {
+      "key": "fmc-india-coragen-18.5-sc",
+      "brand": "Coragen",
+      "ingredient": "Chlorantraniliprole",
+      "concentration": "18.5% w/w",
+      "formulation": "SC",
+      "manufacturer": null,
+      "registration_id": null,
+      "aliases": [
+        "Coragen insecticide"
+      ],
+      "source": {
+        "publisher": "FMC India product website",
+        "url": "https://ag.fmc.com/in/en/insecticides/coragen-insecticide",
+        "title": "Coragen Insecticide — FMC Ag IN",
+        "retrieved_at": "2026-12-17",
+        "evidence_type": "manufacturer_product_page",
+        "source_wording": "Chlorantraniliprole 18.5% w/w SC",
+        "notes": "India product page. Manufacturer identity and current registration were not established by this record. Crop uses and rates are not imported."
+      }
+    },
+    {
+      "key": "syngenta-india-amistar-23-sc",
+      "brand": "Amistar",
+      "ingredient": "Azoxystrobin",
+      "concentration": "23%",
+      "formulation": "SC",
+      "manufacturer": null,
+      "registration_id": null,
+      "aliases": [
+        "Amistar fungicide"
+      ],
+      "source": {
+        "publisher": "Syngenta India",
+        "url": "https://www.syngenta.co.in/product/crop-protection/amistar",
+        "title": "Amistar — Syngenta India",
+        "retrieved_at": "2026-12-17",
+        "evidence_type": "manufacturer_product_page",
+        "source_wording": "23%SC; Azoxystrobin; Suspension Concentrate (SC)",
+        "notes": "Page last updated 20.03.2025; registrant shown as Syngenta India Ltd. Registrant is not silently treated as physical manufacturer. Registration number and application advice were not imported."
+      }
+    },
+    {
+      "key": "syngenta-india-actara-25-wg",
+      "brand": "Actara",
+      "ingredient": "Thiamethoxam",
+      "concentration": "25%",
+      "formulation": "WG",
+      "manufacturer": null,
+      "registration_id": null,
+      "aliases": [
+        "ACTARA insecticide"
+      ],
+      "source": {
+        "publisher": "Syngenta India",
+        "url": "https://www.syngenta.co.in/product/crop-protection/insecticide/actara",
+        "title": "ACTARA — Syngenta India",
+        "retrieved_at": "2026-12-17",
+        "evidence_type": "manufacturer_product_page",
+        "source_wording": "25% WG; Thiamethoxam",
+        "notes": "Page last updated 20.03.2025; registrant shown as Syngenta India Ltd. No crop-use, dose, manufacturer or registration facts are inferred."
+      }
+    }
+  ]
+}
